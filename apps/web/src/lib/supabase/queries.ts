@@ -56,7 +56,7 @@ export async function getVehiculos(): Promise<Vehiculo[]> {
         .neq("estado", "vendido")
         .order("destacado", { ascending: false });
       if (error || !data?.length) return mockVehiculos();
-      return data.map(mapRow);
+      return (data as unknown as Record<string, unknown>[]).map(mapRow);
     } catch {
       return mockVehiculos();
     }
@@ -74,7 +74,7 @@ export async function getVehiculoBySlug(slug: string): Promise<Vehiculo | undefi
         .select(COLS_PUBLICAS)
         .eq("slug", slug)
         .maybeSingle();
-      return data ? mapRow(data) : mockBySlug(slug);
+      return data ? mapRow(data as unknown as Record<string, unknown>) : mockBySlug(slug);
     } catch {
       return mockBySlug(slug);
     }
@@ -93,7 +93,7 @@ export async function getDestacados(): Promise<Vehiculo[]> {
         .eq("destacado", true)
         .eq("estado", "publicado");
       if (error || !data?.length) return mockDestacados();
-      return data.map(mapRow);
+      return (data as unknown as Record<string, unknown>[]).map(mapRow);
     } catch {
       return mockDestacados();
     }

@@ -23,6 +23,14 @@ function filtrar(items: Vehiculo[], sp: Record<string, string | undefined>) {
   if (sp.marca) r = r.filter((v) => v.marca === sp.marca);
   if (sp.tipo) r = r.filter((v) => v.tipo === sp.tipo);
   if (sp.combustible) r = r.filter((v) => v.combustible === sp.combustible);
+  if (sp.precio_max) {
+    const max = Number(sp.precio_max);
+    if (Number.isFinite(max)) r = r.filter((v) => v.precio <= max);
+  }
+  if (sp.anio_min) {
+    const min = Number(sp.anio_min);
+    if (Number.isFinite(min)) r = r.filter((v) => v.anio >= min);
+  }
 
   const orden = sp.orden ?? "destacados";
   return [...r].sort((a, b) => {
