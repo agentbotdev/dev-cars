@@ -42,3 +42,5 @@ next-env.d.ts
 
 # pm app: metadata mutable local (comentarios, orden del kanban)
 /.pm-data/
+
+.vercel

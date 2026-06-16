@@ -1,5 +1,12 @@
 # HANDOFF — 2026-06-16 — Backend real + rediseño iOS-clean (dark minimal) + filtros
 
+## ✅ ESTADO FINAL (push + deploy-ready)
+- **Pusheado a GitHub**: `agentbot-cars` (branch `master`), commit `d8d5b7c`. origin estaba VACÍO; ahora tiene toda la historia.
+- **Build de producción VERDE** (`next build` OK, 24 páginas). Filtro pre-deploy pasado.
+- **Hero**: foto limpia del **VW Tiguan** (`apps/web/public/hero-car.webp`, transparente) — chau watermark del Corolla. Extraída del transcript de la sesión (base64).
+- **PENDIENTE deploy a Vercel** (juntos): importar repo `agentbot-cars` → **Root Directory = `apps/web`**, framework Next.js, + 3 env vars públicas (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_CARIMAGES_KEY`). Sin env → cae a mock (igual funciona). **Service role NO va.**
+- **Gotcha nuevo**: `next build` cazó un error de tipos que el dev ocultaba (Supabase `.select(string)` tipa `data` como unión con error → cast `as unknown as Record<string,unknown>[]`). SIEMPRE buildear antes de deployar.
+
 ## En una línea
 Se conectó el **backend real de Supabase** (catálogo desde DB con RLS verificado), se **revirtió el catálogo a imagin** (decisión de Nacho), se **rediseñó el sistema visual a iOS-clean dark-minimal** (azul marino, monocromático, AgentBot Cars), se agregaron **filtros avanzados (precio/año) + chips en el hero**, y se **registró el MCP de 21st.dev**. Falta: propagar el dark-minimal a todas las rutas, foto del hero, y mejorar con 21st.dev (requiere reiniciar la sesión).
 

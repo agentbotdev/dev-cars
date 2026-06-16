@@ -28,6 +28,9 @@ function findRoot(start: string): string {
     if (parent === dir) break;
     dir = parent;
   }
+  // Fallback Vercel: contenido bundleado dentro de la app (apps/pm/content/)
+  const bundled = path.join(start, "content");
+  if (existsSync(path.join(bundled, "tareas", "BACKLOG.md"))) return bundled;
   return path.resolve(start, "..", ".."); // fallback: <root>/apps/pm → <root>
 }
 

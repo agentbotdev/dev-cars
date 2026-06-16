@@ -5,6 +5,12 @@
 
 ---
 
+## 2026-06-16 — `next build` cazó error de tipos Supabase `.select(string)` (pre-deploy)
+- **Qué pasó:** Antes de pushear/deployar corrí `next build` y FALLÓ con TS error en `queries.ts`: `data.map(mapRow)` sobre el resultado de un `.select(COLS_PUBLICAS)`.
+- **Root cause:** Con `.select(<string>)` el cliente de Supabase tipa `data` como una unión que incluye `GenericStringError`, NO asignable a `Record<string, unknown>` (param de `mapRow`). El dev server NO type-checkea estricto (HMR on-demand), por eso no se vio antes.
+- **Fix:** Cast seguro `(data as unknown as Record<string, unknown>[]).map(mapRow)` en getVehiculos/getDestacados y `mapRow(data as unknown as Record<string, unknown>)` en getVehiculoBySlug. Build verde (24 páginas).
+- **Lección:** SIEMPRE `next build` ANTES de deployar — caza errores de tipo/lint que el dev oculta. (Bonus: la foto del hero pegada en el chat NO está en disco; se extrae del transcript `.jsonl` de la sesión decodificando el base64 del bloque image → `public/hero-car.webp`.)
+
 ## 2026-06-16 — Caballito (web): Base UI ≠ Radix · lucide sin brand-icons · Lenis rompe screenshot
 - **Qué pasó:** Al verificar la web en el navegador aparecieron 3 errores reales: (1) compilación rota por `import { Facebook, Instagram } from "lucide-react"`; (2) hydration error `<button> dentro de <button>` en el header/favoritos; (3) el screenshot del preview tool daba timeout 30s aunque la página devolvía 200.
 - **Root cause:** (1) lucide-react **removió los íconos de marca**. (2) shadcn preset **base-nova usa Base UI, NO Radix** → no existe `asChild`; los `SheetTrigger`/`DialogTrigger` YA son `<button>`, y yo anidaba otro `<button>`. (3) **Lenis** corre un loop `requestAnimationFrame` continuo → la página nunca queda "idle" → el screenshot que espera reposo nunca resuelve.
