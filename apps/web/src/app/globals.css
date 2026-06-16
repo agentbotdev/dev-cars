@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-accent-warm: var(--accent-warm);
+  --color-electric: var(--electric);
+  --color-whatsapp: var(--whatsapp);
+  --color-success: var(--success);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite;
+}
+
+/* DARK-FIRST: la web es oscura por defecto (gris azulado, estilo iOS clean) */
+:root {
+  --radius: 0.9rem;
+
+  --background: oklch(0.165 0.012 264);
+  --foreground: oklch(0.96 0.004 264);
+
+  --card: oklch(0.205 0.014 264);
+  --card-foreground: oklch(0.96 0.004 264);
+  --popover: oklch(0.205 0.014 264);
+  --popover-foreground: oklch(0.96 0.004 264);
+
+  --brand: #4f7cff;
+  --brand-foreground: #ffffff;
+  --electric: #22d3ee;
+  --accent-warm: #f5b740;
+  --whatsapp: #22c35e;
+  --success: oklch(0.72 0.16 152);
+
+  --primary: #4f7cff;
+  --primary-foreground: #ffffff;
+
+  --secondary: oklch(0.245 0.015 264);
+  --secondary-foreground: oklch(0.96 0.004 264);
+  --muted: oklch(0.245 0.015 264);
+  --muted-foreground: oklch(0.7 0.012 264);
+  --accent: oklch(0.27 0.016 264);
+  --accent-foreground: oklch(0.96 0.004 264);
+
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: #4f7cff;
+
+  --chart-1: #4f7cff;
+  --chart-2: #22d3ee;
+  --chart-3: #f5b740;
+  --chart-4: #22c35e;
+  --chart-5: #8b93a7;
+
+  --sidebar: oklch(0.205 0.014 264);
+  --sidebar-foreground: oklch(0.96 0.004 264);
+  --sidebar-primary: #4f7cff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.27 0.016 264);
+  --sidebar-accent-foreground: oklch(0.96 0.004 264);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: #4f7cff;
+
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(900px 600px at 85% -5%, rgba(79, 124, 255, 0.13), transparent 60%),
+      radial-gradient(800px 500px at -5% 10%, rgba(34, 211, 238, 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* ---------- Capa épica: glass, glow, profundidad (CSS plano) ---------- */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+.glass-dark {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Sección con un plus de profundidad (más oscura que el fondo) */
+.section-dark {
+  background:
+    radial-gradient(1100px 600px at 78% -10%, rgba(79, 124, 255, 0.28), transparent 58%),
+    radial-gradient(900px 500px at 0% 100%, rgba(34, 211, 238, 0.16), transparent 55%),
+    linear-gradient(180deg, #070a12 0%, #0a0e1a 55%, #070a12 100%);
+  color: #eef2ff;
+}
+
+.glow-brand {
+  box-shadow: 0 0 0 1px rgba(79, 124, 255, 0.35), 0 12px 44px -8px rgba(79, 124, 255, 0.55);
+}
+.text-gradient {
+  background: linear-gradient(120deg, #6f97ff, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tarjeta premium dark con borde sutil */
+.card-premium {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate(-3%, 3%) scale(1.08); opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
