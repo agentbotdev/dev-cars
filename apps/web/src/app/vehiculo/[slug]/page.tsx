@@ -5,7 +5,8 @@ import {
   Calendar, Gauge, Fuel, Settings2, Cog, Palette, DoorOpen, Zap, Car as CarIcon,
   ChevronLeft, Check, ShieldCheck, MapPin,
 } from "lucide-react";
-import { getVehiculoBySlug, VEHICULOS_DEMO } from "@/data/vehiculos";
+import { getVehiculoBySlug } from "@/lib/supabase/queries";
+import { VEHICULOS_DEMO } from "@/data/vehiculos";
 import { AGENCIA_DEMO } from "@/data/agencia";
 import { VehicleGallery } from "@/components/vehiculos/vehicle-gallery";
 import { Cotizador } from "@/components/cotizador/cotizador";
@@ -25,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const v = getVehiculoBySlug(slug);
+  const v = await getVehiculoBySlug(slug);
   if (!v) return { title: "Vehículo no encontrado" };
   const titulo = tituloVehiculo(v);
   const desc = `${v.descripcion} ${formatPrecio(v.precio, v.moneda)}.`;
@@ -57,7 +58,7 @@ export default async function VehiculoPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const v = getVehiculoBySlug(slug);
+  const v = await getVehiculoBySlug(slug);
   if (!v) notFound();
 
   const titulo = tituloVehiculo(v);

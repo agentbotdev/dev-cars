@@ -7,13 +7,14 @@ import type { Agencia } from "@/types";
 export const AGENCIA_DEMO: Agencia = {
   id: "demo-nomada",
   slug: "nomada-autos",
-  nombre: "NÓMADA Autos",
-  tagline: "Tu próximo auto, sin vueltas.",
-  logoTexto: "NÓMADA",
+  nombre: "AgentBot Cars",
+  tagline: "Comprá tu próximo auto, sin vueltas.",
+  logoTexto: "AgentBot",
   colores: {
-    brand: "#15489e",
+    // iOS-clean: un solo acento azul marino. Multi-tenant: cada agencia lo pisa.
+    brand: "oklch(0.52 0.105 256)",
     brandForeground: "#ffffff",
-    accent: "#e0a82e",
+    accent: "oklch(0.80 0.09 78)",
   },
   // Placeholder demo (Córdoba). Reemplazar por el número real de la agencia.
   whatsapp: "5493510000000",

@@ -11,11 +11,11 @@ function Blob() {
       <mesh scale={2.2} position={[1.4, 0.2, 0]}>
         <sphereGeometry args={[1, 64, 64]} />
         <MeshDistortMaterial
-          color="#1d5cff"
-          distort={0.45}
-          speed={1.8}
-          roughness={0.15}
-          metalness={0.7}
+          color="#2f4d86"
+          distort={0.4}
+          speed={1.4}
+          roughness={0.2}
+          metalness={0.65}
         />
       </mesh>
     </Float>
@@ -30,10 +30,10 @@ export default function Hero3DScene() {
       gl={{ antialias: true, alpha: true }}
     >
       <ambientLight intensity={0.5} />
-      <directionalLight position={[5, 5, 5]} intensity={1.4} color="#9cc4ff" />
-      <directionalLight position={[-5, -2, 2]} intensity={0.8} color="#38bdf8" />
+      <directionalLight position={[5, 5, 5]} intensity={1.3} color="#c3cbe0" />
+      <directionalLight position={[-5, -2, 2]} intensity={0.7} color="#5e6f93" />
       <Blob />
-      <Sparkles count={70} scale={[12, 8, 4]} size={2.5} speed={0.35} color="#9cd2ff" opacity={0.6} />
+      <Sparkles count={40} scale={[12, 8, 4]} size={2} speed={0.3} color="#c9d2e6" opacity={0.45} />
     </Canvas>
   );
 }

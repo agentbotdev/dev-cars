@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SearchX } from "lucide-react";
-import { getVehiculos } from "@/data/vehiculos";
+import { getVehiculos } from "@/lib/supabase/queries";
 import { VehicleCard } from "@/components/vehiculos/vehicle-card";
 import { CatalogFilters } from "@/components/vehiculos/catalog-filters";
 import { Tilt } from "@/components/ui/tilt";
@@ -38,7 +38,7 @@ function filtrar(items: Vehiculo[], sp: Record<string, string | undefined>) {
 
 export default async function CatalogoPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
-  const todos = getVehiculos();
+  const todos = await getVehiculos();
   const items = filtrar(todos, sp);
   const marcas = [...new Set(todos.map((v) => v.marca))].sort();
 

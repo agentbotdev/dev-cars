@@ -55,6 +55,9 @@
 | ID | Tarea | Estado |
 |---|---|---|
 | A-40 | App interna de Project Management (proyecto/fases/tareas/roadmap/objetivos) | ✅ |
+| A-41 | Apartado Producto: mapa conceptual navegable + 11 simulaciones gráficas | ✅ |
+| A-42 | Backend Supabase: tablas pma_ + RLS service-role-only + adaptador (feature-flag) | ✅ |
+| A-43 | Revisión exhaustiva PM App (responsive/UX/UI/perf/fluidez) + más/mejores simulaciones | ⬜ pendiente (a pedido de Nacho, se hace después del deploy) |
 
 ## 🤖 Épicas futuras (resumen — se detallan al llegar)
 - Replicación a portales (A-50…) · Variantes IA (A-60…) · Dashboard contable (A-70…)

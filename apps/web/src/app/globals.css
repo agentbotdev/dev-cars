@@ -50,35 +50,37 @@
 :root {
   --radius: 0.9rem;
 
-  --background: oklch(0.165 0.012 264);
-  --foreground: oklch(0.96 0.004 264);
+  --background: oklch(0.15 0.006 265);
+  --foreground: oklch(0.97 0.003 265);
 
-  --card: oklch(0.205 0.014 264);
-  --card-foreground: oklch(0.96 0.004 264);
-  --popover: oklch(0.205 0.014 264);
-  --popover-foreground: oklch(0.96 0.004 264);
+  --card: oklch(0.195 0.007 265);
+  --card-foreground: oklch(0.97 0.003 265);
+  --popover: oklch(0.185 0.007 265);
+  --popover-foreground: oklch(0.97 0.003 265);
 
-  --brand: #4f7cff;
-  --brand-foreground: #ffffff;
-  --electric: #22d3ee;
-  --accent-warm: #f5b740;
-  --whatsapp: #22c35e;
-  --success: oklch(0.72 0.16 152);
+  /* iOS-clean MINIMAL: UN solo acento (azul marino sobrio). Sin celeste/cyan en el sistema
+     (--electric = brand). Verde SOLO para WhatsApp. La jerarquía la dan tipografía + espacio. */
+  --brand: oklch(0.52 0.105 256);
+  --brand-foreground: oklch(0.98 0.004 256);
+  --electric: var(--brand);
+  --accent-warm: oklch(0.80 0.09 78);
+  --whatsapp: oklch(0.63 0.115 150);
+  --success: oklch(0.68 0.12 152);
 
-  --primary: #4f7cff;
-  --primary-foreground: #ffffff;
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
 
-  --secondary: oklch(0.245 0.015 264);
-  --secondary-foreground: oklch(0.96 0.004 264);
-  --muted: oklch(0.245 0.015 264);
-  --muted-foreground: oklch(0.7 0.012 264);
-  --accent: oklch(0.27 0.016 264);
-  --accent-foreground: oklch(0.96 0.004 264);
+  --secondary: oklch(0.225 0.007 265);
+  --secondary-foreground: oklch(0.97 0.003 265);
+  --muted: oklch(0.225 0.007 265);
+  --muted-foreground: oklch(0.68 0.006 265);
+  --accent: oklch(0.25 0.008 265);
+  --accent-foreground: oklch(0.97 0.003 265);
 
   --destructive: oklch(0.65 0.2 25);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 12%);
-  --ring: #4f7cff;
+  --ring: var(--brand);
 
   --chart-1: #4f7cff;
   --chart-2: #22d3ee;
@@ -107,53 +109,58 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
     background-image:
-      radial-gradient(900px 600px at 85% -5%, rgba(79, 124, 255, 0.13), transparent 60%),
-      radial-gradient(800px 500px at -5% 10%, rgba(34, 211, 238, 0.08), transparent 55%);
-    background-attachment: fixed;
+      radial-gradient(1000px 700px at 50% -12%, color-mix(in oklch, var(--brand) 9%, transparent), transparent 62%);
   }
   html {
     @apply font-sans antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-heading;
-    letter-spacing: -0.025em;
+    @apply font-heading font-bold;
+    letter-spacing: -0.03em;
   }
 }
 
 /* ---------- Capa épica: glass, glow, profundidad (CSS plano) ---------- */
 
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 8px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
-}
+/* Glass premium: el secreto NO es solo blur, es el HIGHLIGHT del borde superior +
+   un gradiente sutil top→bottom + saturate. Así no se ve "grisáceo/barato". */
+.glass,
 .glass-dark {
-  background: rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-top-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 10px 40px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+/* Panel sólido premium (para contenido sobre el dark: ficha, cotizador, filtros) */
+.panel-glass {
+  background: linear-gradient(180deg, color-mix(in oklch, var(--card) 88%, white 12%), var(--card));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 18px 50px -28px rgba(0, 0, 0, 0.85);
 }
 
 /* Sección con un plus de profundidad (más oscura que el fondo) */
 .section-dark {
   background:
-    radial-gradient(1100px 600px at 78% -10%, rgba(79, 124, 255, 0.28), transparent 58%),
-    radial-gradient(900px 500px at 0% 100%, rgba(34, 211, 238, 0.16), transparent 55%),
-    linear-gradient(180deg, #070a12 0%, #0a0e1a 55%, #070a12 100%);
-  color: #eef2ff;
+    radial-gradient(1100px 700px at 50% -14%, color-mix(in oklch, var(--brand) 13%, transparent), transparent 60%),
+    linear-gradient(180deg, oklch(0.13 0.006 265), oklch(0.165 0.006 265));
+  color: oklch(0.97 0.003 265);
 }
 
 .glow-brand {
-  box-shadow: 0 0 0 1px rgba(79, 124, 255, 0.35), 0 12px 44px -8px rgba(79, 124, 255, 0.55);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--brand) 28%, transparent),
+    0 10px 30px -14px color-mix(in oklch, var(--brand) 32%, transparent);
 }
+/* iOS-clean: texto SÓLIDO (sin gradiente de color). La tipografía manda, no el color. */
 .text-gradient {
-  background: linear-gradient(120deg, #6f97ff, #22d3ee);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--foreground);
 }
 
 /* Tarjeta premium dark con borde sutil */

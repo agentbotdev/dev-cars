@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CotizadorGlobal } from "@/components/cotizador/cotizador-global";
-import { getVehiculos } from "@/data/vehiculos";
+import { getVehiculos } from "@/lib/supabase/queries";
 import { AGENCIA_DEMO } from "@/data/agencia";
 
 export const metadata: Metadata = {
@@ -9,7 +9,8 @@ export const metadata: Metadata = {
     "Simulá la financiación de cualquier auto del catálogo: contado, en cuotas o con anticipo. Resultado al instante y envío directo a WhatsApp.",
 };
 
-export default function CotizadorPage() {
+export default async function CotizadorPage() {
+  const vehiculos = await getVehiculos();
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <header className="mb-8 max-w-2xl">
@@ -20,7 +21,7 @@ export default function CotizadorPage() {
           reales por WhatsApp.
         </p>
       </header>
-      <CotizadorGlobal vehiculos={getVehiculos()} agencia={AGENCIA_DEMO} />
+      <CotizadorGlobal vehiculos={vehiculos} agencia={AGENCIA_DEMO} />
     </div>
   );
 }

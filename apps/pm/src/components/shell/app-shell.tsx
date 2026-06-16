@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Boxes,
   Car,
   GitBranch,
   LayoutDashboard,
@@ -25,6 +26,7 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { href: "/", label: "Overview", icon: LayoutDashboard, hint: "Estado general" },
+  { href: "/producto", label: "Producto", icon: Boxes, hint: "Mapa del producto" },
   { href: "/tareas", label: "Tareas", icon: ListChecks, hint: "Kanban" },
   { href: "/roadmap", label: "Roadmap", icon: GitBranch, hint: "Hitos y sprints" },
   { href: "/objetivos", label: "Objetivos", icon: Target, hint: "KPIs y metas" },
