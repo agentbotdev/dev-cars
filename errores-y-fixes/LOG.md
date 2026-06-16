@@ -5,6 +5,12 @@
 
 ---
 
+## 2026-06-16 — PM App en Vercel: vistas vacías (filesystem serverless)
+- **Qué pasó:** Deployada en Vercel, Roadmap/Bitácora/Objetivos/Overview salían vacías ("no se encontraron hitos") y Memoria vacía. Tasks/Producto sí andaban.
+- **Root cause:** Esas vistas leen los `.md` del mission control y el SQLite de engram desde el **filesystem local** (vía `findRoot` + `fs`). En Vercel (serverless, deploy standalone de `apps/pm`) esos archivos NO existen → parsers devuelven `[]`.
+- **Fix:** Bundlear el contenido DENTRO de la app: script `apps/pm/scripts/sync-content.mjs` (corre en `prebuild`/`predev`) copia `tareas/`, `docs/`, `handoffs/`, etc. a `apps/pm/content/` y exporta engram a `content/engram.json`. `paths.ts#findRoot` cae a `apps/pm/content/` si no hay root vivo; `engram-reader` cae a `content/engram.json`. Local sigue usando los archivos vivos (fresco + bidireccional); Vercel usa el bundle. Verificado: las 5 vistas traen data en prod.
+- **Lección:** una app que lee el filesystem local NO funciona en serverless sin bundlear el contenido o moverlo a DB. Decidir el modelo de datos pensando en el target de deploy.
+
 ## 2026-06-16 — `next build` cazó error de tipos Supabase `.select(string)` (pre-deploy)
 - **Qué pasó:** Antes de pushear/deployar corrí `next build` y FALLÓ con TS error en `queries.ts`: `data.map(mapRow)` sobre el resultado de un `.select(COLS_PUBLICAS)`.
 - **Root cause:** Con `.select(<string>)` el cliente de Supabase tipa `data` como una unión que incluye `GenericStringError`, NO asignable a `Record<string, unknown>` (param de `mapRow`). El dev server NO type-checkea estricto (HMR on-demand), por eso no se vio antes.
